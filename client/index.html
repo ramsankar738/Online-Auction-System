@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BidSphere — Premium Online Auctions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+<!-- ── Navbar ─────────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="index.html">
+      <i class="fa-solid fa-gavel me-2 text-warning"></i>BidSphere
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Auctions</a></li>
+        <li class="nav-item"><a class="nav-link" href="watchlist.html">Watchlist</a></li>
+      </ul>
+      <!-- Search -->
+      <form class="d-flex me-3" id="heroSearchForm">
+        <div class="input-group">
+          <input class="form-control search-input" type="search" id="navSearch" placeholder="Search auctions…"/>
+          <button class="btn btn-warning" type="submit"><i class="fa fa-search"></i></button>
+        </div>
+      </form>
+      <!-- Auth Buttons -->
+      <div id="guestNav">
+        <a href="login.html" class="btn btn-outline-light me-2">Login</a>
+        <a href="register.html" class="btn btn-warning">Register</a>
+      </div>
+      <div id="userNav" style="display:none;" class="d-flex align-items-center gap-3">
+        <!-- Notification Bell -->
+        <div class="position-relative" id="notifWrap">
+          <button class="btn btn-outline-light btn-sm" id="notifBtn">
+            <i class="fa fa-bell"></i>
+            <span class="badge bg-danger notif-badge" id="notifCount" style="display:none;">0</span>
+          </button>
+          <div class="notif-dropdown" id="notifDropdown" style="display:none;"></div>
+        </div>
+        <a href="dashboard.html" class="btn btn-outline-light btn-sm">Dashboard</a>
+        <a href="profile.html" class="btn btn-warning btn-sm" id="navUserName">Profile</a>
+        <button class="btn btn-outline-danger btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero Section ────────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="hero-bg-overlay"></div>
+  <div class="container position-relative text-center py-5">
+    <div class="hero-content">
+      <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6">
+        <i class="fa fa-bolt me-1"></i>Live Auctions
+      </span>
+      <h1 class="display-3 fw-bold text-white mb-3">
+        Bid Smart.<br/>Win Big.
+      </h1>
+      <p class="lead text-white-50 mb-4">
+        Discover rare collectibles, electronics, art, and more.<br/>
+        Real-time bidding with instant notifications.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="dashboard.html" class="btn btn-warning btn-lg px-5 py-3 fw-bold">
+          <i class="fa fa-fire me-2"></i>Browse Auctions
+        </a>
+        <a href="register.html" class="btn btn-outline-light btn-lg px-5 py-3" id="heroRegisterBtn">
+          <i class="fa fa-user-plus me-2"></i>Join Free
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- Floating stats -->
+  <div class="hero-stats container pb-4">
+    <div class="row g-3 justify-content-center" id="heroStats">
+      <div class="col-6 col-md-3">
+        <div class="stat-card glass-card text-center p-3">
+          <div class="stat-number text-warning fw-bold fs-3" id="statAuctions">—</div>
+          <div class="text-white-50 small">Live Auctions</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card glass-card text-center p-3">
+          <div class="stat-number text-warning fw-bold fs-3" id="statUsers">—</div>
+          <div class="text-white-50 small">Registered Users</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card glass-card text-center p-3">
+          <div class="stat-number text-warning fw-bold fs-3" id="statSold">—</div>
+          <div class="text-white-50 small">Items Sold</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card glass-card text-center p-3">
+          <div class="stat-number text-warning fw-bold fs-3">100%</div>
+          <div class="text-white-50 small">Secure Payments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Category Chips ──────────────────────────────────────────── -->
+<section class="py-4 bg-dark-subtle">
+  <div class="container">
+    <div class="d-flex flex-wrap gap-2 justify-content-center" id="categoryChips">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── Live Auctions ───────────────────────────────────────────── -->
+<section class="py-5" id="liveSection">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold text-white">
+        <span class="live-dot me-2"></span>Live Auctions
+      </h2>
+      <a href="dashboard.html" class="btn btn-outline-warning btn-sm">View All <i class="fa fa-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4" id="liveAuctionsGrid">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── Ending Soon ─────────────────────────────────────────────── -->
+<section class="py-5 bg-dark-subtle" id="endingSection">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold text-white">
+        <i class="fa fa-clock text-warning me-2"></i>Ending Soon
+      </h2>
+      <a href="dashboard.html?sort=ending" class="btn btn-outline-warning btn-sm">See More</a>
+    </div>
+    <div class="row g-4" id="endingSoonGrid">
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ───────────────────────────────────────────────── -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold text-white mb-5">Why BidSphere?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card glass-card p-4 h-100 text-center">
+          <div class="feature-icon mb-3"><i class="fa fa-bolt fa-2x text-warning"></i></div>
+          <h5 class="text-white">Real-Time Bidding</h5>
+          <p class="text-white-50">Every bid updates live. No need to refresh. Socket.io powered.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card glass-card p-4 h-100 text-center">
+          <div class="feature-icon mb-3"><i class="fa fa-shield-halved fa-2x text-warning"></i></div>
+          <h5 class="text-white">Secure Payments</h5>
+          <p class="text-white-50">Powered by Stripe. Your card details never touch our servers.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card glass-card p-4 h-100 text-center">
+          <div class="feature-icon mb-3"><i class="fa fa-robot fa-2x text-warning"></i></div>
+          <h5 class="text-white">Proxy Bidding</h5>
+          <p class="text-white-50">Set a max bid and let the system automatically keep you ahead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────────────── -->
+<footer class="footer-section py-5 mt-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold text-warning mb-3"><i class="fa fa-gavel me-2"></i>BidSphere</h5>
+        <p class="text-white-50">Premium online auction platform with real-time bidding, secure payments, and thousands of items.</p>
+      </div>
+      <div class="col-md-2">
+        <h6 class="text-white fw-bold mb-3">Explore</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="dashboard.html">All Auctions</a></li>
+          <li><a href="dashboard.html?category=Electronics">Electronics</a></li>
+          <li><a href="dashboard.html?category=Art">Art</a></li>
+          <li><a href="dashboard.html?category=Jewellery">Jewellery</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <h6 class="text-white fw-bold mb-3">Account</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="register.html">Register</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="watchlist.html">Watchlist</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white fw-bold mb-3">Stay Updated</h6>
+        <p class="text-white-50 small">Get notified about ending auctions and new listings.</p>
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="Your email…"/>
+          <button class="btn btn-warning">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4"/>
+    <p class="text-center text-white-50 mb-0">© 2024 BidSphere. All rights reserved. | Built for educational purposes.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.2/socket.io.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/countdown.js"></script>
+<script>
+  // ── Load homepage data ──────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', async () => {
+    await initAuth();
+    loadStats();
+    loadLiveAuctions();
+    loadEndingSoon();
+    buildCategoryChips();
+
+    // Hero search
+    document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('navSearch').value.trim();
+      if (q) window.location.href = `dashboard.html?search=${encodeURIComponent(q)}`;
+    });
+  });
+
+  async function loadStats() {
+    try {
+      const res = await fetch('/api/auctions?limit=1&status=active');
+      const data = await res.json();
+      animateCounter('statAuctions', data.total || 0);
+    } catch {}
+    animateCounter('statUsers', 1234);
+    animateCounter('statSold', 8921);
+  }
+
+  function animateCounter(id, target) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let count = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      count += step;
+      if (count >= target) { count = target; clearInterval(timer); }
+      el.textContent = count.toLocaleString('en-IN');
+    }, 30);
+  }
+
+  async function loadLiveAuctions() {
+    try {
+      const res = await fetch('/api/auctions?limit=8&sort=newest');
+      const data = await res.json();
+      const grid = document.getElementById('liveAuctionsGrid');
+      if (!data.auctions?.length) { grid.innerHTML = '<p class="text-white-50">No auctions yet.</p>'; return; }
+      grid.innerHTML = data.auctions.map(a => auctionCard(a)).join('');
+      initAllCountdowns();
+    } catch (err) { console.error(err); }
+  }
+
+  async function loadEndingSoon() {
+    try {
+      const res = await fetch('/api/auctions?limit=4&sort=ending');
+      const data = await res.json();
+      const grid = document.getElementById('endingSoonGrid');
+      if (!data.auctions?.length) { grid.innerHTML = '<p class="text-white-50">No auctions ending soon.</p>'; return; }
+      grid.innerHTML = data.auctions.map(a => auctionCard(a)).join('');
+      initAllCountdowns();
+    } catch {}
+  }
+
+  function buildCategoryChips() {
+    const cats = ['Electronics','Fashion','Collectibles','Art','Jewellery','Vehicles','Books','Sports','Other'];
+    const container = document.getElementById('categoryChips');
+    container.innerHTML = cats.map(c =>
+      `<a href="dashboard.html?category=${c}" class="btn btn-sm category-chip">${c}</a>`
+    ).join('');
+  }
+</script>
+</body>
+</html>

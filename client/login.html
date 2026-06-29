@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — BidSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/login.css"/>
+</head>
+<body class="auth-body">
+
+<div class="auth-bg-pattern"></div>
+
+<div class="container d-flex align-items-center justify-content-center min-vh-100">
+  <div class="auth-card glass-card p-4 p-md-5 w-100" style="max-width:480px;">
+
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <a href="index.html" class="text-decoration-none">
+        <h2 class="fw-bold text-warning"><i class="fa fa-gavel me-2"></i>BidSphere</h2>
+      </a>
+      <p class="text-white-50 mb-0">Welcome back — sign in to your account</p>
+    </div>
+
+    <!-- Alert -->
+    <div id="loginAlert" class="alert d-none" role="alert"></div>
+
+    <!-- Form -->
+    <form id="loginForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label text-white-75">Email Address</label>
+        <div class="input-group">
+          <span class="input-group-text auth-input-icon"><i class="fa fa-envelope"></i></span>
+          <input type="email" class="form-control auth-input" id="loginEmail"
+                 placeholder="you@example.com" required autocomplete="email"/>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-white-75">Password</label>
+        <div class="input-group">
+          <span class="input-group-text auth-input-icon"><i class="fa fa-lock"></i></span>
+          <input type="password" class="form-control auth-input" id="loginPassword"
+                 placeholder="••••••••" required autocomplete="current-password"/>
+          <button type="button" class="btn auth-input-icon" id="togglePassword">
+            <i class="fa fa-eye" id="eyeIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="rememberMe"/>
+          <label class="form-check-label text-white-50" for="rememberMe">Remember me</label>
+        </div>
+        <a href="#" class="text-warning text-decoration-none small">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-warning w-100 py-2 fw-bold" id="loginBtn">
+        <span id="loginBtnText">Sign In</span>
+        <span class="spinner-border spinner-border-sm ms-2 d-none" id="loginSpinner"></span>
+      </button>
+    </form>
+
+    <hr class="border-secondary my-4"/>
+
+    <p class="text-center text-white-50 mb-0">
+      Don't have an account?
+      <a href="register.html" class="text-warning fw-bold">Create one free</a>
+    </p>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

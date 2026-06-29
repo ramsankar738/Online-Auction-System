@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — BidSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+</head>
+<body>
+<nav class="navbar navbar-dark sticky-top" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold" href="index.html"><i class="fa fa-gavel me-2 text-warning"></i>BidSphere Admin</a>
+    <div class="d-flex gap-2">
+      <a href="dashboard.html" class="btn btn-outline-light btn-sm">View Site</a>
+      <button class="btn btn-outline-danger btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-lg-2 admin-sidebar p-3">
+      <div class="admin-nav-link active" data-target="dashSection"><i class="fa fa-chart-pie"></i>Dashboard</div>
+      <div class="admin-nav-link" data-target="usersSection"><i class="fa fa-users"></i>Users</div>
+      <div class="admin-nav-link" data-target="auctionsSection"><i class="fa fa-gavel"></i>Auctions</div>
+      <div class="admin-nav-link" data-target="txSection"><i class="fa fa-credit-card"></i>Transactions</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-10 p-4">
+
+      <!-- Dashboard -->
+      <div id="dashSection" class="admin-section">
+        <h3 class="text-white fw-bold mb-4">Dashboard Overview</h3>
+        <div class="row g-3 mb-4">
+          <div class="col-md-3"><div class="glass-card admin-stat-card p-4">
+            <div class="text-white-50 small">Total Users</div>
+            <div class="text-warning fw-bold fs-3" id="statTotalUsers">—</div>
+          </div></div>
+          <div class="col-md-3"><div class="glass-card admin-stat-card p-4">
+            <div class="text-white-50 small">Total Auctions</div>
+            <div class="text-warning fw-bold fs-3" id="statTotalAuctions">—</div>
+          </div></div>
+          <div class="col-md-3"><div class="glass-card admin-stat-card p-4">
+            <div class="text-white-50 small">Active Auctions</div>
+            <div class="text-warning fw-bold fs-3" id="statActiveAuctions">—</div>
+          </div></div>
+          <div class="col-md-3"><div class="glass-card admin-stat-card p-4">
+            <div class="text-white-50 small">Total Revenue</div>
+            <div class="text-warning fw-bold fs-3" id="statRevenue">—</div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div id="usersSection" class="admin-section d-none">
+        <h3 class="text-white fw-bold mb-4">Manage Users</h3>
+        <div class="glass-card p-3">
+          <table class="table table-dark table-hover mb-0">
+            <thead><tr>
+              <th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Auctions -->
+      <div id="auctionsSection" class="admin-section d-none">
+        <h3 class="text-white fw-bold mb-4">Manage Auctions</h3>
+        <div class="glass-card p-3">
+          <table class="table table-dark table-hover mb-0">
+            <thead><tr>
+              <th>Title</th><th>Seller</th><th>Status</th><th>Current Bid</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="auctionsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Transactions -->
+      <div id="txSection" class="admin-section d-none">
+        <h3 class="text-white fw-bold mb-4">Transactions</h3>
+        <div class="glass-card p-3">
+          <table class="table table-dark table-hover mb-0">
+            <thead><tr>
+              <th>Auction</th><th>Buyer</th><th>Seller</th><th>Amount</th><th>Status</th>
+            </tr></thead>
+            <tbody id="transactionsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

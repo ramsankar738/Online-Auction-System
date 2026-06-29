@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment — BidSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar navbar-dark sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html"><i class="fa fa-gavel me-2 text-warning"></i>BidSphere</a>
+    <button class="btn btn-outline-danger btn-sm" id="logoutBtn">Logout</button>
+  </div>
+</nav>
+<div class="container py-5 text-center" style="max-width:500px;">
+  <div class="glass-card p-5">
+    <i class="fa fa-credit-card fa-3x text-warning mb-3"></i>
+    <h3 class="text-white fw-bold mb-2">Complete Payment</h3>
+    <p class="text-white-50 mb-4">You will be redirected to Stripe's secure checkout.</p>
+    <div id="paymentDetails" class="text-start mb-4"></div>
+    <button class="btn btn-warning btn-lg w-100" id="checkoutBtn">
+      <i class="fa fa-lock me-2"></i>Pay Securely with Stripe
+    </button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

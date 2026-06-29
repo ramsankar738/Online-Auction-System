@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Watchlist — BidSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html"><i class="fa fa-gavel me-2 text-warning"></i>BidSphere</a>
+    <div class="d-flex gap-2 ms-auto">
+      <a href="dashboard.html" class="btn btn-outline-light btn-sm">Browse</a>
+      <a href="profile.html" class="btn btn-outline-light btn-sm" id="navUserName">Profile</a>
+      <button class="btn btn-outline-danger btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5">
+  <h2 class="text-white fw-bold mb-4">
+    <i class="fa fa-heart text-warning me-2"></i>My Watchlist
+  </h2>
+
+  <div id="watchlistGrid" class="row g-4">
+    <div class="col-12 text-center py-5">
+      <div class="spinner-border text-warning" role="status"></div>
+      <p class="text-white-50 mt-2">Loading your watchlist…</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-section py-4 mt-4">
+  <div class="container text-center">
+    <p class="text-white-50 mb-0">© 2024 BidSphere.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/watchlist.js"></script>
+</body>
+</html>

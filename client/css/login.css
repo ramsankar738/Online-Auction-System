@@ -1,0 +1,81 @@
+/* ── Auth Pages (Login / Register) ─────────────────────────── */
+
+.auth-body {
+  background: linear-gradient(135deg, #0a0f1e 0%, #1a0a3e 50%, #0a1628 100%);
+  min-height: 100vh;
+}
+
+.auth-bg-pattern {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(245,158,11,0.1)  0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(16,185,129,0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-card {
+  position:      relative;
+  z-index:       1;
+  border-radius: 24px;
+  animation:     fadeInUp 0.5s ease;
+}
+
+/* Input group icons */
+.auth-input-icon {
+  background:   rgba(255,255,255,0.07);
+  border:       1px solid rgba(255,255,255,0.15);
+  color:        rgba(255,255,255,0.5);
+  border-right: none;
+}
+.auth-input {
+  background:  rgba(255,255,255,0.07) !important;
+  border:      1px solid rgba(255,255,255,0.15) !important;
+  border-left: none !important;
+  color:       #fff !important;
+}
+.auth-input:focus {
+  background:  rgba(255,255,255,0.1) !important;
+  border-color: var(--warning) !important;
+  box-shadow:  0 0 0 3px rgba(245,158,11,0.2) !important;
+}
+.auth-input::placeholder { color: rgba(255,255,255,0.3) !important; }
+
+/* Password toggle button */
+#togglePassword, #toggleRegPassword {
+  background:   rgba(255,255,255,0.07);
+  border:       1px solid rgba(255,255,255,0.15);
+  border-left:  none;
+  color:        rgba(255,255,255,0.5);
+}
+#togglePassword:hover, #toggleRegPassword:hover { color: var(--warning); }
+
+/* Form check */
+.form-check-input {
+  background-color: rgba(255,255,255,0.1);
+  border-color:     rgba(255,255,255,0.3);
+}
+.form-check-input:checked {
+  background-color: var(--warning);
+  border-color:     var(--warning);
+}
+
+/* Password strength */
+.progress { background: rgba(255,255,255,0.08); border-radius: 4px; }
+#pwdStrengthBar { transition: width 0.3s ease, background-color 0.3s ease; border-radius: 4px; }
+
+/* Role cards */
+.role-card {
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(255,255,255,0.04);
+}
+.role-card:hover { border-color: rgba(245,158,11,0.5); }
+.role-card.selected {
+  border-color: var(--warning);
+  background:   rgba(245,158,11,0.1);
+}

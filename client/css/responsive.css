@@ -1,0 +1,33 @@
+/* ── Responsive Styles ──────────────────────────────────────── */
+
+/* Tablet */
+@media (max-width: 991px) {
+  .hero-content h1 { font-size: 2.5rem; }
+  .filter-panel    { position: static; margin-bottom: 24px; }
+  .gallery-main-img { height: 300px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-section    { min-height: auto; padding: 80px 0 40px; }
+  .hero-content h1 { font-size: 2rem; }
+  .stat-number     { font-size: 1.4rem; }
+  .count-val       { font-size: 1.5rem; }
+  .countdown-unit  { min-width: 46px; }
+  .bid-price       { font-size: 1.5rem; }
+  .gallery-main-img { height: 240px; }
+
+  /* Stack navbar items */
+  #mainNav .d-flex.gap-3 { gap: 6px !important; }
+  #mainNav .btn { font-size: 0.8rem; padding: 4px 10px; }
+
+  /* Full-width cards on mobile */
+  .auction-card-img { height: 180px; }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .hero-content h1 { font-size: 1.6rem; }
+  .notif-dropdown  { width: 280px; right: -60px; }
+  .image-preview-grid { grid-template-columns: repeat(3, 1fr); }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — BidSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/login.css"/>
+</head>
+<body class="auth-body">
+
+<div class="auth-bg-pattern"></div>
+
+<div class="container d-flex align-items-center justify-content-center min-vh-100 py-4">
+  <div class="auth-card glass-card p-4 p-md-5 w-100" style="max-width:520px;">
+
+    <div class="text-center mb-4">
+      <a href="index.html" class="text-decoration-none">
+        <h2 class="fw-bold text-warning"><i class="fa fa-gavel me-2"></i>BidSphere</h2>
+      </a>
+      <p class="text-white-50 mb-0">Create your free account in seconds</p>
+    </div>
+
+    <div id="registerAlert" class="alert d-none" role="alert"></div>
+
+    <form id="registerForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label text-white-75">Full Name</label>
+        <div class="input-group">
+          <span class="input-group-text auth-input-icon"><i class="fa fa-user"></i></span>
+          <input type="text" class="form-control auth-input" id="regName"
+                 placeholder="Ram Sankar" required minlength="2"/>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-white-75">Email Address</label>
+        <div class="input-group">
+          <span class="input-group-text auth-input-icon"><i class="fa fa-envelope"></i></span>
+          <input type="email" class="form-control auth-input" id="regEmail"
+                 placeholder="you@example.com" required/>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-white-75">Password</label>
+        <div class="input-group">
+          <span class="input-group-text auth-input-icon"><i class="fa fa-lock"></i></span>
+          <input type="password" class="form-control auth-input" id="regPassword"
+                 placeholder="Min. 6 characters" required minlength="6"/>
+          <button type="button" class="btn auth-input-icon" id="toggleRegPassword">
+            <i class="fa fa-eye" id="regEyeIcon"></i>
+          </button>
+        </div>
+        <!-- Password strength bar -->
+        <div class="mt-2">
+          <div class="progress" style="height:4px;">
+            <div class="progress-bar" id="pwdStrengthBar" style="width:0%;"></div>
+          </div>
+          <small class="text-white-50" id="pwdStrengthText"></small>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label text-white-75">I want to</label>
+        <div class="d-flex gap-3">
+          <div class="form-check role-card flex-fill p-3 text-center" id="buyerCard">
+            <input class="form-check-input d-none" type="radio" name="role" id="roleBuyer" value="buyer" checked/>
+            <label class="form-check-label w-100" for="roleBuyer">
+              <i class="fa fa-shopping-cart fa-lg text-warning d-block mb-1"></i>
+              <span class="text-white fw-bold">Buy Items</span>
+            </label>
+          </div>
+          <div class="form-check role-card flex-fill p-3 text-center" id="sellerCard">
+            <input class="form-check-input d-none" type="radio" name="role" id="roleSeller" value="seller"/>
+            <label class="form-check-label w-100" for="roleSeller">
+              <i class="fa fa-store fa-lg text-warning d-block mb-1"></i>
+              <span class="text-white fw-bold">Sell Items</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-warning w-100 py-2 fw-bold" id="registerBtn">
+        <span id="regBtnText">Create Account</span>
+        <span class="spinner-border spinner-border-sm ms-2 d-none" id="regSpinner"></span>
+      </button>
+
+      <p class="text-center text-white-50 small mt-3 mb-0">
+        By registering you agree to our
+        <a href="#" class="text-warning">Terms of Service</a> and
+        <a href="#" class="text-warning">Privacy Policy</a>.
+      </p>
+    </form>
+
+    <hr class="border-secondary my-4"/>
+    <p class="text-center text-white-50 mb-0">
+      Already have an account?
+      <a href="login.html" class="text-warning fw-bold">Sign In</a>
+    </p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

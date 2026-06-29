@@ -1,0 +1,9 @@
+/* ── Profile Page ───────────────────────────────────────────── */
+
+.profile-avatar {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--warning);
+  box-shadow: 0 0 0 4px rgba(245,158,11,0.15);
+}

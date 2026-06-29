@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Success — BidSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar navbar-dark sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html"><i class="fa fa-gavel me-2 text-warning"></i>BidSphere</a>
+  </div>
+</nav>
+
+<div class="container py-5 text-center" style="max-width:600px;">
+  <div class="glass-card p-5">
+    <div class="mb-4" style="font-size:5rem;">🎉</div>
+    <h2 class="text-warning fw-bold mb-2">Congratulations!</h2>
+    <p class="text-white-50 mb-4">Your payment was successful. The seller has been notified and will ship your item soon.</p>
+
+    <div id="receiptDetails" class="text-start glass-card p-4 mb-4">
+      <p class="text-white-50">Loading receipt…</p>
+    </div>
+
+    <a href="dashboard.html" class="btn btn-warning btn-lg px-5">Continue Browsing</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await initAuth();
+  const auctionId = new URLSearchParams(window.location.search).get('auction');
+  if (!auctionId) return;
+
+  try {
+    const res  = await fetch(`/api/payment/transaction/${auctionId}`);
+    const data = await res.json();
+    const tx   = data.transaction;
+
+    document.getElementById('receiptDetails').innerHTML = `
+      <h5 class="text-white mb-3"><i class="fa fa-receipt text-warning me-2"></i>Receipt</h5>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-white-50">Item</span>
+        <span class="text-white fw-bold">${tx.auction?.title}</span>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-white-50">Winning Bid</span>
+        <span class="text-white">₹${tx.amount?.toLocaleString('en-IN')}</span>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-white-50">Shipping</span>
+        <span class="text-white">₹${tx.shippingCost?.toLocaleString('en-IN')}</span>
+      </div>
+      <hr class="border-secondary"/>
+      <div class="d-flex justify-content-between">
+        <span class="text-white fw-bold">Total Paid</span>
+        <span class="text-warning fw-bold fs-5">₹${tx.totalAmount?.toLocaleString('en-IN')}</span>
+      </div>
+    `;
+  } catch {}
+});
+</script>
+</body>
+</html>
